@@ -46,6 +46,12 @@
 - **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
 - **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
 
+## GitHub & Vercel Deployment
+- **Always include image/frame folders** in git — never add `signet-ring-pictures/` or any asset folder to `.gitignore`.
+- `vercel.json` must always be present to declare this as a static site (`@vercel/static`), otherwise Vercel misdetects it as a Node.js app and breaks image paths.
+- When pushing to GitHub, stage and commit all asset folders (`signet-ring-pictures/`, `brand_assets/`, etc.).
+- `.gitignore` must never exclude asset folders needed by the site. Only exclude: `node_modules/`, `.DS_Store`, `temporary screenshots/`, `*.mp4`, `.env`.
+
 ## Hard Rules
 - Do not add sections, features, or content not in the reference
 - Do not "improve" a reference design — match it

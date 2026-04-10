@@ -165,8 +165,8 @@
     .hero-vignette {
       position: absolute; inset: 0; z-index: 1;
       background: radial-gradient(ellipse at 50% 40%,
-        rgba(13,13,13,0.2) 0%,
-        rgba(13,13,13,0.55) 100%);
+        rgba(13,13,13,0.45) 0%,
+        rgba(13,13,13,0.75) 100%);
     }
 
     .hero-sides {
@@ -183,8 +183,8 @@
       height: 60%; z-index: 3;
       background: linear-gradient(to bottom,
         transparent 0%,
-        rgba(13,13,13,0.4) 40%,
-        rgba(13,13,13,0.85) 75%,
+        rgba(13,13,13,0.6) 40%,
+        rgba(13,13,13,0.92) 75%,
         #0D0D0D 100%);
     }
 
@@ -197,14 +197,15 @@
 
     .hero-label {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      font-size: 0.62rem;
+      font-weight: 400;
+      font-size: 0.7rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 2rem;
       display: block;
       opacity: 0; transform: translateY(18px);
+      text-shadow: 0 0 20px rgba(0,0,0,0.8);
     }
 
     .hero-headline {
@@ -216,7 +217,7 @@
       color: var(--elfenbein);
       margin-bottom: 1.8rem;
       opacity: 0; transform: translateY(28px);
-      text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8), 0 4px 60px rgba(0,0,0,0.6);
     }
 
     .hero-sub {
@@ -227,6 +228,7 @@
       color: var(--platin);
       margin-bottom: 3.2rem;
       opacity: 0; transform: translateY(22px);
+      text-shadow: 0 1px 12px rgba(0,0,0,0.7);
     }
 
     .hero-cta {
@@ -352,8 +354,8 @@
       color: var(--elfenbein);
     }
 
-    .hl-line { display: block; overflow: hidden; }
-    .hl-inner { display: block; transform: translateY(102%); }
+    .hl-line { display: block; overflow: hidden; padding-bottom: 0.15em; }
+    .hl-inner { display: block; transform: translateY(102%); line-height: 1.15; }
 
     .identity-right { padding-top: 0.5rem; }
 
@@ -383,7 +385,7 @@
        STATS
     ───────────────────────────────────────────────── */
     .stats {
-      display: grid; grid-template-columns: repeat(4,1fr);
+      display: grid; grid-template-columns: repeat(3,1fr);
       border-top:    1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--s1);
@@ -458,63 +460,101 @@
 
     .sec-hl em { font-style: italic; }
 
-    .coll-grid {
+    .coll-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .coll-header-text { flex-shrink: 0; }
+    .coll-header-text .sec-hl { margin-bottom: 0; }
+    .coll-header-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(184,152,80,0.35), transparent);
+      margin-bottom: 0.5rem;
+    }
+
+    .coll-row {
       display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 2px;
+      gap: 1.2rem;
+    }
+    .coll-row--large {
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 1.2rem;
+    }
+    .coll-row--small {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .coll-card {
-      background: var(--s2);
-      padding: 2.4rem 2.2rem;
-      border-top: 2px solid var(--gold);
       position: relative; overflow: hidden;
       cursor: pointer;
       opacity: 0; transform: translateY(36px);
-      transition: background 0.35s ease;
+      display: block;
     }
 
+    .coll-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .coll-card:active { transform: scale(0.99); }
+
+    /* Gold hairline on hover */
     .coll-card::after {
       content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(184,152,80,0.06) 0%, transparent 65%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.76,0,0.24,1);
+      z-index: 3;
+    }
+    .coll-card:hover::after { transform: scaleX(1); }
+
+    .coll-card-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.8rem 1.8rem;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
     }
 
-    .coll-card:hover { background: var(--s3); }
-    .coll-card:hover::after { opacity: 1; }
-    .coll-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-    .coll-card:active { transform: scale(0.99) translateY(36px); }
+    .coll-card:hover .coll-card-overlay { transform: translateY(-6px); }
 
     .coll-tag {
       display: block;
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: 0.56rem;
-      letter-spacing: 0.2em;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--stein);
-      margin-bottom: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
     }
 
     .coll-name {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
       font-style: italic;
-      font-size: 1.55rem;
-      line-height: 1.2;
-      color: var(--gold);
-      margin-bottom: 0.9rem;
+      font-size: 1.7rem;
+      line-height: 1.1;
+      color: var(--elfenbein);
+      margin-bottom: 0;
     }
 
     .coll-desc {
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
-      font-size: 0.8rem;
-      line-height: 1.85;
+      font-size: 0.72rem;
+      line-height: 1.75;
       color: var(--platin);
+      margin-top: 0.7rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
+
+    .coll-card:hover .coll-desc { opacity: 1; transform: translateY(0); }
 
     /* ─────────────────────────────────────────────────
        PROCESS
@@ -545,9 +585,13 @@
     .process-inner {
       position: relative; z-index: 1;
       max-width: 1380px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
     }
 
-    .process-steps { margin-top: 4rem; }
+    .process-steps { margin-top: 0; }
 
     .process-step {
       display: grid;
@@ -819,8 +863,8 @@
     ───────────────────────────────────────────────── */
     @media (max-width: 1024px) {
       .coll-grid  { grid-template-columns: repeat(2,1fr); }
-      .stats      { grid-template-columns: repeat(2,1fr); }
-      .stat + .stat:nth-child(3)::before { display: none; }
+      .stats      { grid-template-columns: repeat(3,1fr); }
+      .stat + .stat:nth-child(3)::before { display: block; }
       .identity   { gap: 0 3.5rem; }
     }
 
@@ -846,36 +890,42 @@
        COLLECTION CARD IMAGES
     ───────────────────────────────────────────────── */
     .coll-card-img {
-      margin: -2.4rem -2.2rem 2rem;
-      height: 240px;
+      width: 100%;
       overflow: hidden;
       position: relative;
-      flex-shrink: 0;
       background: #000;
     }
+
+    .coll-row--large .coll-card-img { height: 420px; }
+    .coll-row--small .coll-card-img { height: 320px; }
 
     .coll-card-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center center;
-      transform: scale(2.6);
-      transform-origin: center 42%;
-      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+      transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
     }
 
-    .coll-card:hover .coll-card-img img {
-      transform: scale(2.85);
-    }
+    /* Per-image normalization so ring appears same size across all cards */
+    .card-klassik img     { object-position: center 40%; }
+    .card-diamant img     { object-position: center 35%; transform: scale(1.12); }
+    .card-black img       { object-position: center 45%; }
+    .card-love img        { object-position: center 42%; }
+    .card-white img       { object-position: center 38%; }
 
+    .coll-card:hover .coll-card-img img { transform: scale(1.06); }
+    .card-diamant:hover .coll-card-img img { transform: scale(1.18); }
+
+    /* Dark gradient overlay — text sits on top */
     .coll-card-img::after {
       content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 50%;
+      position: absolute; inset: 0;
       background: linear-gradient(to bottom,
         transparent 0%,
-        rgba(22,22,22,0.6) 60%,
-        var(--s2) 100%);
+        transparent 35%,
+        rgba(13,13,13,0.55) 60%,
+        rgba(13,13,13,0.92) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -1010,10 +1060,6 @@
       <span class="stat-lbl">Jahre Erfahrung</span>
     </div>
     <div class="stat">
-      <span class="stat-num"><span class="stat-count" data-target="600">0</span><span class="stat-suf">+</span></span>
-      <span class="stat-lbl">VIP Persönlichkeiten</span>
-    </div>
-    <div class="stat">
       <span class="stat-num"><span class="stat-count" data-target="60">0</span><span class="stat-suf">+</span></span>
       <span class="stat-lbl">Gravurmotive</span>
     </div>
@@ -1025,54 +1071,67 @@
 
   <!-- ───── COLLECTIONS ───── -->
   <section class="collections" id="collections" aria-labelledby="collHL">
-    <span class="sec-label">— Kollektion</span>
-    <h2 class="sec-hl" id="collHL">Die Architektur<br><em>der Kollektion.</em></h2>
+    <div class="coll-header">
+      <div class="coll-header-text">
+        <span class="sec-label">— Kollektion</span>
+        <h2 class="sec-hl" id="collHL">Die Architektur<br><em>der Kollektion.</em></h2>
+      </div>
+      <div class="coll-header-rule" aria-hidden="true"></div>
+    </div>
 
-    <div class="coll-grid">
-      <article class="coll-card" tabindex="0" aria-label="Klassik Meisterstücke — Flagship">
+    <div class="coll-row coll-row--large">
+      <article class="coll-card card-klassik" tabindex="0" aria-label="Klassik Meisterstücke — Flagship">
         <div class="coll-card-img" aria-hidden="true">
           <img src="signet-ring-pictures/Klassik.jpg" alt="" loading="lazy">
+          <div class="coll-card-overlay">
+            <span class="coll-tag">Flagship</span>
+            <h3 class="coll-name">Klassik Meisterstücke</h3>
+            <p class="coll-desc">Das Fundament. Silber &amp; Gold. Traditionelle Gravuren, Familienwappen, Initialen. Die erste Wahl für Kenner.</p>
+          </div>
         </div>
-        <span class="coll-tag">Flagship</span>
-        <h3 class="coll-name">Klassik Meisterstücke</h3>
-        <p class="coll-desc">Das Fundament. Silber &amp; Gold. Traditionelle Gravuren, Familienwappen, Initialen. Die erste Wahl für Kenner.</p>
       </article>
-      <article class="coll-card" tabindex="0" aria-label="Diamant-Trilogie — Premium">
+      <article class="coll-card card-diamant" tabindex="0" aria-label="Diamant-Trilogie — Premium">
         <div class="coll-card-img" aria-hidden="true">
           <img src="signet-ring-pictures/Diamant.jpg" alt="" loading="lazy">
+          <div class="coll-card-overlay">
+            <span class="coll-tag">Premium</span>
+            <h3 class="coll-name">Diamant-Trilogie</h3>
+            <p class="coll-desc">Opulent. 750er Gold. Für Momente, die keine Zurückhaltung kennen. Stärkste Präsenz im Sortiment.</p>
+          </div>
         </div>
-        <span class="coll-tag">Premium</span>
-        <h3 class="coll-name">Diamant-Trilogie</h3>
-        <p class="coll-desc">Opulent. 750er Gold. Für Momente, die keine Zurückhaltung kennen. Stärkste Präsenz im Sortiment.</p>
       </article>
-      <article class="coll-card" tabindex="0" aria-label="Black Edition — Character">
+    </div>
+
+    <div class="coll-row coll-row--small">
+      <article class="coll-card card-black" tabindex="0" aria-label="Black Edition — Character">
         <div class="coll-card-img" aria-hidden="true">
           <img src="signet-ring-pictures/Black Edition.jpg" alt="" loading="lazy">
+          <div class="coll-card-overlay">
+            <span class="coll-tag">Character</span>
+            <h3 class="coll-name">Black Edition</h3>
+            <p class="coll-desc">Für den, der das Geheimnisvolle liebt und lebt. Schwarz auf Silber &amp; Weißgold. Matt oder glänzend.</p>
+          </div>
         </div>
-        <span class="coll-tag">Character</span>
-        <h3 class="coll-name">Black Edition</h3>
-        <p class="coll-desc">Für den, der das Geheimnisvolle liebt und lebt. Schwarz auf Silber &amp; Weißgold. Matt oder glänzend.</p>
       </article>
-      <article class="coll-card" tabindex="0" aria-label="Petit Meisterstücke — Entry Luxury">
-        <span class="coll-tag">Entry Luxury</span>
-        <h3 class="coll-name">Petit Meisterstücke</h3>
-        <p class="coll-desc">Bezaubernd und ehrwürdig. Kleiner Finger. Eigene Gravurauswahl. Einstieg mit Haltung in die Marke.</p>
-      </article>
-      <article class="coll-card" tabindex="0" aria-label="Love Collection — Gift">
+      <article class="coll-card card-love" tabindex="0" aria-label="Love Collection — Gift">
         <div class="coll-card-img" aria-hidden="true">
           <img src="signet-ring-pictures/Love.jpg" alt="" loading="lazy">
+          <div class="coll-card-overlay">
+            <span class="coll-tag">Gift</span>
+            <h3 class="coll-name">Love Collection</h3>
+            <p class="coll-desc">Emotion als Statement. Liebe, die nicht flüstert — die bleibt. Unendlichkeit in edlem Metall.</p>
+          </div>
         </div>
-        <span class="coll-tag">Gift</span>
-        <h3 class="coll-name">Love Collection</h3>
-        <p class="coll-desc">Emotion als Statement. Liebe, die nicht flüstert — die bleibt. Unendlichkeit in edlem Metall.</p>
       </article>
-      <article class="coll-card" tabindex="0" aria-label="White Collection — Signature">
+      <article class="coll-card card-white" tabindex="0" aria-label="White Collection — Signature">
         <div class="coll-card-img" aria-hidden="true">
           <img src="signet-ring-pictures/White.jpg" alt="" loading="lazy">
+          <div class="coll-card-overlay">
+            <span class="coll-tag">Signature</span>
+            <h3 class="coll-name">White Collection</h3>
+            <p class="coll-desc">Reinheit in Roségold. Weißer Achat als Symbol für Unschuld und Wahrheit. Exquisite Liaison.</p>
+          </div>
         </div>
-        <span class="coll-tag">Signature</span>
-        <h3 class="coll-name">White Collection</h3>
-        <p class="coll-desc">Reinheit in Roségold. Weißer Achat als Symbol für Unschuld und Wahrheit. Exquisite Liaison.</p>
       </article>
     </div>
   </section>
@@ -1081,9 +1140,10 @@
   <section class="process-wrap" id="process" aria-labelledby="procHL">
     <div class="process-ghost" aria-hidden="true">MEISTER</div>
     <div class="process-inner">
-      <span class="sec-label">— Handwerk</span>
-      <h2 class="sec-hl" id="procHL" style="font-style:normal;">Von Meisterhand.<br>Für die Ewigkeit.</h2>
-
+      <div>
+        <span class="sec-label">— Handwerk</span>
+        <h2 class="sec-hl" id="procHL" style="font-style:normal;">Von Meisterhand.<br>Für die Ewigkeit.</h2>
+      </div>
       <div class="process-steps">
         <div class="process-step">
           <span class="p-num">I.</span>
@@ -1106,6 +1166,7 @@
             <p class="p-desc">Über 60 Gravurmotive, 20 Steinfarben, vier Edelmetallvarianten — niemals Massenproduktion. Jedes Stück ist ein Einzelstück. CODE ROYAL ist das erste Objekt, das an Kinder weitergegeben wird. Nicht Schmuck — Überzeugung.</p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1254,10 +1315,22 @@
         once: true,
         onEnter() {
           gsap.to(hlInners, {
-            y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.14
+            y: 0, duration: 1.2, ease: 'power4.out', stagger: 0.22
           });
-          gsap.to('.identity-quote', { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.35 });
-          gsap.to('.identity-body',  { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.55 });
+          gsap.to('.identity-quote', { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.5 });
+          gsap.to('.identity-body',  { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.7 });
+        }
+      });
+
+      // Parallax scroll on identity headline
+      gsap.to('.identity-hl', {
+        y: -60,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.identity',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.5
         }
       });
 

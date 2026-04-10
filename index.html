@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODE ROYAL — Siegelringe Von Meisterhand</title>
+  <meta name="description" content="Handgefertigte Siegelringe von Meisterhand. Aus Idar-Oberstein. Für Menschen, die wissen, wer sie sind.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────────────
+       CSS VARIABLES
+    ───────────────────────────────────────────────── */
+    :root {
+      --obsidian:    #0D0D0D;
+      --gold:        #B89850;
+      --gold-dark:   #8B6F3A;
+      --gold-muted:  rgba(184,152,80,0.12);
+      --gold-glow:   rgba(184,152,80,0.06);
+      --elfenbein:   #F5F0E8;
+      --burgund:     #6B1A2A;
+      --platin:      #C8C8C8;
+      --stein:       #8C8880;
+      --s1:          #111111;
+      --s2:          #161616;
+      --s3:          #1C1C1C;
+      --border:      rgba(184,152,80,0.14);
+    }
+
+    /* ─────────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--elfenbein);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    ::selection { background: var(--gold); color: var(--obsidian); }
+    a { text-decoration: none; color: inherit; }
+    img, video { display: block; max-width: 100%; }
+
+    /* ─────────────────────────────────────────────────
+       GRAIN OVERLAY
+    ───────────────────────────────────────────────── */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      background-repeat: repeat;
+    }
+
+    /* ─────────────────────────────────────────────────
+       CUSTOM CURSOR
+    ───────────────────────────────────────────────── */
+    .cursor-dot {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(184,152,80,0.65);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cursor-expanded .cursor-dot  { width: 10px; height: 10px; }
+    .cursor-expanded .cursor-ring { width: 52px; height: 52px; border-color: rgba(184,152,80,0.4); }
+
+    /* ─────────────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.6rem 3.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s ease, padding 0.4s ease, border-color 0.5s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.scrolled {
+      background: rgba(13,13,13,0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 1rem 3.5rem;
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.85rem;
+      color: var(--elfenbein);
+    }
+
+    .nav-logo-mark { height: 32px; width: auto; flex-shrink: 0; filter: invert(1); }
+
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--platin);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--elfenbein); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.nav-cta { color: var(--gold); }
+    .nav-links a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+    /* ─────────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh; min-height: 640px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+
+    /* layered overlays for seamless blend */
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse at 50% 40%,
+        rgba(13,13,13,0.2) 0%,
+        rgba(13,13,13,0.55) 100%);
+    }
+
+    .hero-sides {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg,
+        rgba(13,13,13,0.5) 0%,
+        transparent 25%,
+        transparent 75%,
+        rgba(13,13,13,0.5) 100%);
+    }
+
+    .hero-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 60%; z-index: 3;
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(13,13,13,0.4) 40%,
+        rgba(13,13,13,0.85) 75%,
+        #0D0D0D 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 4;
+      text-align: center;
+      max-width: 860px;
+      padding: 0 2rem;
+    }
+
+    .hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      display: block;
+      opacity: 0; transform: translateY(18px);
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(4rem, 9.5vw, 9rem);
+      line-height: 0.93;
+      letter-spacing: -0.025em;
+      color: var(--elfenbein);
+      margin-bottom: 1.8rem;
+      opacity: 0; transform: translateY(28px);
+      text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+      color: var(--platin);
+      margin-bottom: 3.2rem;
+      opacity: 0; transform: translateY(22px);
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      border: 1px solid var(--gold);
+      color: var(--elfenbein);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background: transparent;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(18px);
+      transition: color 0.4s ease;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold);
+      transform: translateX(-102%);
+      transition: transform 0.45s cubic-bezier(0.76,0,0.24,1);
+      z-index: -1;
+    }
+
+    .hero-cta:hover { color: var(--obsidian); }
+    .hero-cta:hover::before { transform: translateX(0); }
+    .hero-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .hero-cta:active { opacity: 0.85; }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.8rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      opacity: 0;
+    }
+
+    .scroll-hint span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--stein);
+    }
+
+    .scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(0.8); }
+      50%       { opacity: 1;    transform: scaleY(1.15); }
+    }
+
+    /* ─────────────────────────────────────────────────
+       MARQUEE
+    ───────────────────────────────────────────────── */
+    .marquee-wrap {
+      padding: 1.4rem 0;
+      overflow: hidden;
+      border-top:    1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--s1);
+    }
+
+    .marquee-row { display: flex; gap: 0; margin-bottom: 0.55rem; }
+    .marquee-row:last-child { margin-bottom: 0; }
+
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap; flex-shrink: 0;
+      animation: mLeft 32s linear infinite;
+    }
+
+    .marquee-row:last-child .marquee-track { animation: mRight 38s linear infinite; }
+
+    .marquee-track span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--platin);
+      padding: 0 1.4rem;
+    }
+
+    .marquee-track .sep { color: var(--gold); padding: 0 0.3rem; }
+
+    @keyframes mLeft  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+    @keyframes mRight { from { transform: translateX(-50%); } to { transform: translateX(0); }    }
+
+    /* ─────────────────────────────────────────────────
+       IDENTITY
+    ───────────────────────────────────────────────── */
+    .identity {
+      padding: 9rem 3.5rem;
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 6rem;
+      align-items: start;
+    }
+
+    .identity-rule {
+      grid-column: 1 / -1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold) 0%, rgba(184,152,80,0.15) 60%, transparent 100%);
+      margin-bottom: 5rem;
+    }
+
+    .identity-hl {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 4.5vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--elfenbein);
+    }
+
+    .hl-line { display: block; overflow: hidden; }
+    .hl-inner { display: block; transform: translateY(102%); }
+
+    .identity-right { padding-top: 0.5rem; }
+
+    .identity-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.55;
+      color: var(--gold);
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--gold);
+      margin-bottom: 2.2rem;
+      opacity: 0; transform: translateY(16px);
+    }
+
+    .identity-body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 2;
+      color: var(--platin);
+      opacity: 0; transform: translateY(16px);
+    }
+
+    /* ─────────────────────────────────────────────────
+       STATS
+    ───────────────────────────────────────────────── */
+    .stats {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      border-top:    1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--s1);
+    }
+
+    .stat {
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      opacity: 0; transform: translateY(24px);
+    }
+
+    .stat + .stat::before {
+      content: '';
+      position: absolute; left: 0; top: 22%; height: 56%;
+      width: 1px; background: var(--border);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1;
+      color: var(--elfenbein);
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-suf { color: var(--gold); font-size: 0.65em; }
+
+    .stat-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--stein);
+    }
+
+    /* ─────────────────────────────────────────────────
+       COLLECTIONS
+    ───────────────────────────────────────────────── */
+    .collections {
+      padding: 8rem 3.5rem;
+      background: var(--obsidian);
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .sec-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0; transform: translateY(14px);
+    }
+
+    .sec-hl {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.15;
+      color: var(--elfenbein);
+      margin-bottom: 3.5rem;
+      opacity: 0; transform: translateY(14px);
+    }
+
+    .sec-hl em { font-style: italic; }
+
+    .coll-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2px;
+    }
+
+    .coll-card {
+      background: var(--s2);
+      padding: 2.4rem 2.2rem;
+      border-top: 2px solid var(--gold);
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      opacity: 0; transform: translateY(36px);
+      transition: background 0.35s ease;
+    }
+
+    .coll-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(184,152,80,0.06) 0%, transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .coll-card:hover { background: var(--s3); }
+    .coll-card:hover::after { opacity: 1; }
+    .coll-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .coll-card:active { transform: scale(0.99) translateY(36px); }
+
+    .coll-tag {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stein);
+      margin-bottom: 1rem;
+    }
+
+    .coll-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .coll-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      line-height: 1.85;
+      color: var(--platin);
+    }
+
+    /* ─────────────────────────────────────────────────
+       PROCESS
+    ───────────────────────────────────────────────── */
+    .process-wrap {
+      background: var(--s1);
+      padding: 8rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-ghost {
+      position: absolute;
+      top: 50%; left: -0.06em;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22vw;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(184,152,80,0.035);
+      pointer-events: none; z-index: 0;
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+
+    .process-inner {
+      position: relative; z-index: 1;
+      max-width: 1380px; margin: 0 auto;
+    }
+
+    .process-steps { margin-top: 4rem; }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 2.2rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0; transform: translateX(-50px);
+    }
+
+    .process-step:first-child { border-top: 1px solid var(--border); }
+
+    .p-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--gold);
+      padding-top: 0.25rem;
+    }
+
+    .p-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      color: var(--elfenbein);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .p-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      line-height: 1.95;
+      color: var(--platin);
+      max-width: 58ch;
+    }
+
+    /* ─────────────────────────────────────────────────
+       QUOTE
+    ───────────────────────────────────────────────── */
+    .quote-section {
+      padding: 10rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse at center,
+        rgba(184,152,80,0.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .quote-inner {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 0 auto;
+    }
+
+    .quote-bar {
+      display: block;
+      width: 56px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 3.5rem;
+      opacity: 0;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.7rem, 3.5vw, 3rem);
+      line-height: 1.45;
+      color: var(--elfenbein);
+      letter-spacing: 0.01em;
+      margin-bottom: 3rem;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .quote-attr {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stein);
+      opacity: 0;
+    }
+
+    /* ─────────────────────────────────────────────────
+       CTA
+    ───────────────────────────────────────────────── */
+    .cta-section {
+      padding: 8rem 3.5rem;
+      background: linear-gradient(140deg, #B89850 0%, #9A7C3F 45%, #7A6030 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 35% 50%,
+        rgba(255,255,255,0.09) 0%, transparent 60%);
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")
+        repeat center/150px 150px;
+      opacity: 0.04;
+    }
+
+    .cta-inner {
+      position: relative; z-index: 1;
+      max-width: 680px; margin: 0 auto;
+      opacity: 0; transform: scale(0.96);
+    }
+
+    .cta-sublabel {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(13,13,13,0.55);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-hl {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--obsidian);
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: rgba(13,13,13,0.65);
+      margin-bottom: 3rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 1.1rem 3rem;
+      background: var(--obsidian);
+      color: var(--elfenbein);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 2px solid var(--obsidian);
+      position: relative; overflow: hidden;
+      transition: background 0.38s ease, color 0.38s ease, border-color 0.38s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--elfenbein);
+      color: var(--obsidian);
+      border-color: var(--elfenbein);
+    }
+
+    .cta-btn:focus-visible { outline: 2px solid var(--obsidian); outline-offset: 4px; }
+    .cta-btn:active { opacity: 0.88; }
+
+    /* ─────────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────────── */
+    .footer {
+      background: var(--obsidian);
+      padding: 5.5rem 3.5rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      text-align: center;
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo-img { height: 80px; width: auto; margin: 0 auto 1.2rem; filter: invert(1); opacity: 0.7; }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--stein);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 3rem;
+      max-width: 860px;
+      margin: 0 auto 4rem;
+    }
+
+    .f-col-lbl {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .f-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .f-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: var(--stein);
+      transition: color 0.25s ease;
+    }
+
+    .f-links a:hover { color: var(--elfenbein); }
+    .f-links a:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+    .f-contact {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      line-height: 1.9;
+      color: var(--stein);
+    }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .f-copy, .f-origin {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--stein);
+    }
+
+    .f-origin {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(184,152,80,0.45);
+    }
+
+    /* ─────────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .coll-grid  { grid-template-columns: repeat(2,1fr); }
+      .stats      { grid-template-columns: repeat(2,1fr); }
+      .stat + .stat:nth-child(3)::before { display: none; }
+      .identity   { gap: 0 3.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 1.2rem 1.5rem; }
+      .nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .identity { grid-template-columns: 1fr; padding: 5rem 1.5rem; }
+      .identity-rule { grid-column: 1; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stat { padding: 2.5rem 1rem; }
+      .stat + .stat::before { display: none; }
+
+      .collections, .process-wrap, .quote-section, .cta-section { padding: 5rem 1.5rem; }
+      .coll-grid { grid-template-columns: 1fr; }
+      .footer { padding: 4rem 1.5rem 2rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       COLLECTION CARD IMAGES
+    ───────────────────────────────────────────────── */
+    .coll-card-img {
+      margin: -2.4rem -2.2rem 2rem;
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      background: #000;
+    }
+
+    .coll-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(2.6);
+      transform-origin: center 42%;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .coll-card:hover .coll-card-img img {
+      transform: scale(2.85);
+    }
+
+    .coll-card-img::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(22,22,22,0.6) 60%,
+        var(--s2) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────────────
+       PROCESS STEP THUMBNAILS
+    ───────────────────────────────────────────────── */
+
+
+    /* ─────────────────────────────────────────────────
+       REDUCED MOTION
+    ───────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-label, .hero-headline, .hero-sub, .hero-cta, .scroll-hint,
+      .hl-inner, .identity-quote, .identity-body,
+      .stat, .coll-card, .process-step,
+      .quote-bar, .quote-attr, .sec-label, .sec-hl { opacity: 1 !important; transform: none !important; }
+      .quote-text { clip-path: none !important; }
+      .cta-inner  { opacity: 1 !important; transform: none !important; }
+      .marquee-track { animation: none !important; }
+      @keyframes scrollPulse { 0%,100% { opacity: 0.6; } }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ───── NAVIGATION ───── -->
+  <nav class="nav" id="mainNav" aria-label="Hauptnavigation">
+    <a href="#" class="nav-logo" aria-label="CODE ROYAL — Zur Startseite">
+      <img class="nav-logo-mark" src="brand_assets/cr_logo.gif" alt="CODE ROYAL">
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#collections">Kollektion</a></li>
+      <li><a href="#process">Handwerk</a></li>
+      <li><a href="#identity">Marke</a></li>
+      <li><a href="#cta" class="nav-cta">Konfigurieren</a></li>
+    </ul>
+  </nav>
+
+  <!-- ───── HERO ───── -->
+  <section class="hero" id="hero" aria-labelledby="heroHeadline">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="Signet Ring.mp4" type="video/mp4">
+    </video>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-sides"   aria-hidden="true"></div>
+    <div class="hero-bottom"  aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <span class="hero-label">Handmade in Germany &nbsp;·&nbsp; Idar-Oberstein</span>
+      <h1 class="hero-headline" id="heroHeadline">Ein Meisterstück.</h1>
+      <p  class="hero-sub">Von Meisterhand. Graviert. Für immer.</p>
+      <a  class="hero-cta" href="#cta">Mein Meisterstück konfigurieren</a>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ───── MARQUEE ───── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <span>Meisterstück</span><span class="sep">·</span>
+        <span>Von Meisterhand</span><span class="sep">·</span>
+        <span>Graviert</span><span class="sep">·</span>
+        <span>Unsterblich traditionell</span><span class="sep">·</span>
+        <span>Idar-Oberstein</span><span class="sep">·</span>
+        <span>Familiendynastie</span><span class="sep">·</span>
+        <span>Meisterstück</span><span class="sep">·</span>
+        <span>Von Meisterhand</span><span class="sep">·</span>
+        <span>Graviert</span><span class="sep">·</span>
+        <span>Unsterblich traditionell</span><span class="sep">·</span>
+        <span>Idar-Oberstein</span><span class="sep">·</span>
+        <span>Familiendynastie</span><span class="sep">·</span>
+      </div>
+    </div>
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <span>Siegelring</span><span class="sep">·</span>
+        <span>Tradition trägt</span><span class="sep">·</span>
+        <span>Charakter verpflichtet</span><span class="sep">·</span>
+        <span>Handmade in Germany</span><span class="sep">·</span>
+        <span>750er Gold</span><span class="sep">·</span>
+        <span>Schwarzer Achat</span><span class="sep">·</span>
+        <span>Siegelring</span><span class="sep">·</span>
+        <span>Tradition trägt</span><span class="sep">·</span>
+        <span>Charakter verpflichtet</span><span class="sep">·</span>
+        <span>Handmade in Germany</span><span class="sep">·</span>
+        <span>750er Gold</span><span class="sep">·</span>
+        <span>Schwarzer Achat</span><span class="sep">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── IDENTITY ───── -->
+  <section class="identity" id="identity" aria-labelledby="identityHL">
+    <div class="identity-rule" aria-hidden="true"></div>
+    <div>
+      <h2 class="identity-hl" id="identityHL">
+        <span class="hl-line"><span class="hl-inner">Ein Objekt.</span></span>
+        <span class="hl-line"><span class="hl-inner">Eine Identität.</span></span>
+        <span class="hl-line"><span class="hl-inner">Ein Leben lang.</span></span>
+      </h2>
+    </div>
+    <div class="identity-right">
+      <blockquote class="identity-quote">
+        „Unsere Siegelringe sind unsterblich traditionell."
+      </blockquote>
+      <p class="identity-body">
+        CODE ROYAL ist keine Schmuckmarke. Es ist ein System der Identität —
+        handgefertigt, graviert, unveränderlich. Jeder Siegelring ist ein Dokument des Charakters.<br><br>
+        Handmade in Germany. Von Meisterhand. Aus Idar-Oberstein.
+        Für Menschen, die wissen, wer sie sind — und das zeigen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───── STATS ───── -->
+  <section class="stats" id="stats" aria-label="Zahlen und Fakten">
+    <div class="stat">
+      <span class="stat-num"><span class="stat-count" data-target="20">0</span><span class="stat-suf">+</span></span>
+      <span class="stat-lbl">Jahre Erfahrung</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span class="stat-count" data-target="600">0</span><span class="stat-suf">+</span></span>
+      <span class="stat-lbl">VIP Persönlichkeiten</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span class="stat-count" data-target="60">0</span><span class="stat-suf">+</span></span>
+      <span class="stat-lbl">Gravurmotive</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span class="stat-count" data-target="20">0</span></span>
+      <span class="stat-lbl">Steinfarben</span>
+    </div>
+  </section>
+
+  <!-- ───── COLLECTIONS ───── -->
+  <section class="collections" id="collections" aria-labelledby="collHL">
+    <span class="sec-label">— Kollektion</span>
+    <h2 class="sec-hl" id="collHL">Die Architektur<br><em>der Kollektion.</em></h2>
+
+    <div class="coll-grid">
+      <article class="coll-card" tabindex="0" aria-label="Klassik Meisterstücke — Flagship">
+        <div class="coll-card-img" aria-hidden="true">
+          <img src="signet-ring-pictures/Klassik.jpg" alt="" loading="lazy">
+        </div>
+        <span class="coll-tag">Flagship</span>
+        <h3 class="coll-name">Klassik Meisterstücke</h3>
+        <p class="coll-desc">Das Fundament. Silber &amp; Gold. Traditionelle Gravuren, Familienwappen, Initialen. Die erste Wahl für Kenner.</p>
+      </article>
+      <article class="coll-card" tabindex="0" aria-label="Diamant-Trilogie — Premium">
+        <div class="coll-card-img" aria-hidden="true">
+          <img src="signet-ring-pictures/Diamant.jpg" alt="" loading="lazy">
+        </div>
+        <span class="coll-tag">Premium</span>
+        <h3 class="coll-name">Diamant-Trilogie</h3>
+        <p class="coll-desc">Opulent. 750er Gold. Für Momente, die keine Zurückhaltung kennen. Stärkste Präsenz im Sortiment.</p>
+      </article>
+      <article class="coll-card" tabindex="0" aria-label="Black Edition — Character">
+        <div class="coll-card-img" aria-hidden="true">
+          <img src="signet-ring-pictures/Black Edition.jpg" alt="" loading="lazy">
+        </div>
+        <span class="coll-tag">Character</span>
+        <h3 class="coll-name">Black Edition</h3>
+        <p class="coll-desc">Für den, der das Geheimnisvolle liebt und lebt. Schwarz auf Silber &amp; Weißgold. Matt oder glänzend.</p>
+      </article>
+      <article class="coll-card" tabindex="0" aria-label="Petit Meisterstücke — Entry Luxury">
+        <span class="coll-tag">Entry Luxury</span>
+        <h3 class="coll-name">Petit Meisterstücke</h3>
+        <p class="coll-desc">Bezaubernd und ehrwürdig. Kleiner Finger. Eigene Gravurauswahl. Einstieg mit Haltung in die Marke.</p>
+      </article>
+      <article class="coll-card" tabindex="0" aria-label="Love Collection — Gift">
+        <div class="coll-card-img" aria-hidden="true">
+          <img src="signet-ring-pictures/Love.jpg" alt="" loading="lazy">
+        </div>
+        <span class="coll-tag">Gift</span>
+        <h3 class="coll-name">Love Collection</h3>
+        <p class="coll-desc">Emotion als Statement. Liebe, die nicht flüstert — die bleibt. Unendlichkeit in edlem Metall.</p>
+      </article>
+      <article class="coll-card" tabindex="0" aria-label="White Collection — Signature">
+        <div class="coll-card-img" aria-hidden="true">
+          <img src="signet-ring-pictures/White.jpg" alt="" loading="lazy">
+        </div>
+        <span class="coll-tag">Signature</span>
+        <h3 class="coll-name">White Collection</h3>
+        <p class="coll-desc">Reinheit in Roségold. Weißer Achat als Symbol für Unschuld und Wahrheit. Exquisite Liaison.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───── PROCESS ───── -->
+  <section class="process-wrap" id="process" aria-labelledby="procHL">
+    <div class="process-ghost" aria-hidden="true">MEISTER</div>
+    <div class="process-inner">
+      <span class="sec-label">— Handwerk</span>
+      <h2 class="sec-hl" id="procHL" style="font-style:normal;">Von Meisterhand.<br>Für die Ewigkeit.</h2>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <span class="p-num">I.</span>
+          <div>
+            <h3 class="p-title">Das Wappen</h3>
+            <p class="p-desc">Kein Ring ist generisch. Jedes Meisterstück trägt ein Symbol — Ihr Familienwappen, Ihre Initialen, Ihre persönliche Gravur. CODE ROYAL erschafft Objekte, die jemanden unverwechselbar machen.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="p-num">II.</span>
+          <div>
+            <h3 class="p-title">Die Gravur</h3>
+            <p class="p-desc">Handgefertigt in Idar-Oberstein — Heimat des deutschen Edelsteinhandwerks seit dem 15. Jahrhundert. Mehrere Generationen Goldschmiedefamilien arbeiten für CODE ROYAL. Das Handwerk ist nicht Methode, es ist Herkunft.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="p-num">III.</span>
+          <div>
+            <h3 class="p-title">Das Meisterstück</h3>
+            <p class="p-desc">Über 60 Gravurmotive, 20 Steinfarben, vier Edelmetallvarianten — niemals Massenproduktion. Jedes Stück ist ein Einzelstück. CODE ROYAL ist das erste Objekt, das an Kinder weitergegeben wird. Nicht Schmuck — Überzeugung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── QUOTE ───── -->
+  <section class="quote-section" id="quote" aria-label="Markenzitat">
+    <div class="quote-glow" aria-hidden="true"></div>
+    <div class="quote-inner">
+      <span class="quote-bar" aria-hidden="true"></span>
+      <blockquote class="quote-text">
+        „CODE ROYAL ist das einzige Objekt, das Sie wählen —
+        und das Sie für immer definiert."
+      </blockquote>
+      <p class="quote-attr">— Frank Kuhlmann, Gründer &amp; CEO</p>
+    </div>
+  </section>
+
+  <!-- ───── CTA ───── -->
+  <section class="cta-section" id="cta" aria-labelledby="ctaHL">
+    <div class="cta-inner" id="ctaInner">
+      <span class="cta-sublabel">Idar-Oberstein · Handmade in Germany</span>
+      <h2 class="cta-hl" id="ctaHL">Ihr Meisterstück<br>wartet.</h2>
+      <p class="cta-sub">
+        Dieses Meisterstück wird individuell gefertigt.<br>
+        Für den, der es bestellt.
+      </p>
+      <a href="#" class="cta-btn">Mein Meisterstück konfigurieren</a>
+    </div>
+  </section>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="footer" aria-label="Seitenfooter">
+    <div class="footer-top">
+      <img class="footer-logo-img" src="brand_assets/cr_logo_desktop.gif" alt="CODE ROYAL">
+      <p class="footer-tagline">Tradition trägt. Charakter verpflichtet.</p>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <span class="f-col-lbl">Kollektion</span>
+        <ul class="f-links" role="list">
+          <li><a href="#">Klassik Meisterstücke</a></li>
+          <li><a href="#">Diamant-Trilogie</a></li>
+          <li><a href="#">Black Edition</a></li>
+          <li><a href="#">Petit Meisterstücke</a></li>
+          <li><a href="#">Love Collection</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="f-col-lbl">Unternehmen</span>
+        <ul class="f-links" role="list">
+          <li><a href="#">Über CODE ROYAL</a></li>
+          <li><a href="#">Frank Kuhlmann</a></li>
+          <li><a href="#">Idar-Oberstein</a></li>
+          <li><a href="#">Das Handwerk</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="f-col-lbl">Kontakt</span>
+        <p class="f-contact">
+          code-royal.com<br>
+          Idar-Oberstein, Deutschland<br><br>
+          Handmade in Germany<br>
+          Von Meisterhand
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="f-copy">© 2026 CODE ROYAL. Alle Rechte vorbehalten.</span>
+      <span class="f-origin">Handmade in Germany · Idar-Oberstein</span>
+    </div>
+  </footer>
+
+  <!-- ───── GSAP ───── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    // ─────────────────────────────────────────────
+    // CURSOR
+    // ─────────────────────────────────────────────
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    (function loop() {
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+      rx += (mx - rx) * 0.10;
+      ry += (my - ry) * 0.10;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+
+    document.addEventListener('mouseleave', () => {
+      dot.style.opacity  = '0';
+      ring.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      dot.style.opacity  = '1';
+      ring.style.opacity = '1';
+    });
+
+    // Expand on interactive elements
+    document.querySelectorAll('a, button, [tabindex="0"]').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-expanded'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-expanded'));
+    });
+
+    // ─────────────────────────────────────────────
+    // NAV SCROLL
+    // ─────────────────────────────────────────────
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    // ─────────────────────────────────────────────
+    // ANIMATIONS
+    // ─────────────────────────────────────────────
+    gsap.registerPlugin(ScrollTrigger);
+    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!noMotion) {
+
+      // ── Hero entrance ──
+      const heroTl = gsap.timeline({ delay: 0.25 });
+      heroTl
+        .to('.hero-label',    { opacity:1, y:0, duration:1,   ease:'power3.out' })
+        .to('.hero-headline', { opacity:1, y:0, duration:1.1, ease:'power3.out' }, '-=0.65')
+        .to('.hero-sub',      { opacity:1, y:0, duration:1,   ease:'power3.out' }, '-=0.7')
+        .to('.hero-cta',      { opacity:1, y:0, duration:0.9, ease:'power3.out' }, '-=0.65')
+        .to('#scrollHint',    { opacity:1,       duration:1,   ease:'power2.out' }, '-=0.3');
+
+      // ── Identity headline — line clip reveal ──
+      const hlInners = gsap.utils.toArray('.hl-inner');
+      gsap.set('.identity-quote, .identity-body', { opacity:0, y:18 });
+
+      ScrollTrigger.create({
+        trigger: '.identity',
+        start: 'top 72%',
+        once: true,
+        onEnter() {
+          gsap.to(hlInners, {
+            y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.14
+          });
+          gsap.to('.identity-quote', { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.35 });
+          gsap.to('.identity-body',  { opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.55 });
+        }
+      });
+
+      // ── Stats counters ──
+      gsap.set('.stat', { opacity:0, y:24 });
+
+      ScrollTrigger.create({
+        trigger: '.stats',
+        start: 'top 82%',
+        once: true,
+        onEnter() {
+          gsap.to('.stat', {
+            opacity:1, y:0, duration:0.8, stagger:0.1, ease:'power3.out'
+          });
+          document.querySelectorAll('.stat-count').forEach(el => {
+            const target = +el.dataset.target;
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 1.9,
+              ease: 'power2.out',
+              onUpdate() { el.textContent = Math.round(obj.val); }
+            });
+          });
+        }
+      });
+
+      // ── Section labels + headlines ──
+      document.querySelectorAll('.sec-label, .sec-hl').forEach(el => {
+        gsap.set(el, { opacity:0, y:14 });
+      });
+
+      gsap.utils.toArray('.sec-label').forEach(lbl => {
+        const section = lbl.closest('section, .collections, .process-wrap');
+        ScrollTrigger.create({
+          trigger: section || lbl,
+          start: 'top 82%',
+          once: true,
+          onEnter() {
+            const hl = lbl.parentElement.querySelector('.sec-hl') || section.querySelector('.sec-hl');
+            gsap.to(lbl, { opacity:1, y:0, duration:0.7, ease:'power3.out' });
+            if (hl) gsap.to(hl, { opacity:1, y:0, duration:0.8, ease:'power3.out', delay:0.15 });
+          }
+        });
+      });
+
+      // ── Collection cards ──
+      gsap.utils.toArray('.coll-card').forEach((card, i) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'top 88%',
+          once: true,
+          onEnter() {
+            gsap.to(card, {
+              opacity:1, y:0, duration:0.75, ease:'power3.out', delay: i * 0.07
+            });
+          }
+        });
+      });
+
+      // ── Process steps — slide from left ──
+      gsap.utils.toArray('.process-step').forEach((step, i) => {
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 86%',
+          once: true,
+          onEnter() {
+            gsap.to(step, {
+              opacity:1, x:0, duration:0.95, ease:'power3.out', delay: i * 0.1
+            });
+          }
+        });
+      });
+
+      // ── Quote — clip-path wipe from left ──
+      ScrollTrigger.create({
+        trigger: '.quote-section',
+        start: 'top 72%',
+        once: true,
+        onEnter() {
+          gsap.to('.quote-bar',  { opacity:1, duration:0.7, ease:'power2.out' });
+          gsap.to('.quote-text', {
+            clipPath: 'inset(0 0% 0 0)',
+            duration: 1.3, ease: 'power3.inOut', delay: 0.3
+          });
+          gsap.to('.quote-attr', { opacity:1, duration:0.8, ease:'power2.out', delay:1.2 });
+        }
+      });
+
+      // ── CTA — scale + fade ──
+      ScrollTrigger.create({
+        trigger: '.cta-section',
+        start: 'top 80%',
+        once: true,
+        onEnter() {
+          gsap.to('#ctaInner', {
+            opacity:1, scale:1, duration:0.95, ease:'power3.out'
+          });
+        }
+      });
+
+    } else {
+      // Reduced motion fallback — show everything immediately
+      document.querySelectorAll('.stat-count').forEach(el => {
+        el.textContent = el.dataset.target;
+      });
+    }
+  </script>
+</body>
+</html>

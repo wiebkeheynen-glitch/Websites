@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "outputDirectory": "Code Royal",
+  "buildCommand": null,
+  "installCommand": "echo skip"
+}
